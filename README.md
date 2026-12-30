@@ -9,19 +9,25 @@ Various general utility classes I've accumulated over the years.
 ### Common
 General purpose pure Java classes.
 
-`org.ethelred.util:common:3.0`
+`org.ethelred.util:common:3.2`
 
 [![javadoc](https://javadoc.io/badge2/org.ethelred.util/common/javadoc.svg)](https://javadoc.io/doc/org.ethelred.util/common)
 
 ### Picocli
 Integrate environment variables with your Picocli options via `EnvironmentDefaultValueProvider`.
 
-`org.ethelred.util:picocli:3.0`
+`org.ethelred.util:picocli:3.2`
 
 [![javadoc](https://javadoc.io/badge2/org.ethelred.util/picocli/javadoc.svg)](https://javadoc.io/doc/org.ethelred.util/picocli)
 
 ### EDHL
 Edward's Dumb HTML Library: generate HTML from Java.
+
+`org.ethelred.util:edhl:3.2`
+
+Since 3.2, text content is escaped: markup passed as a string is shown as text.
+
+[![javadoc](https://javadoc.io/badge2/org.ethelred.util/edhl/javadoc.svg)](https://javadoc.io/doc/org.ethelred.util/edhl)
 
 Text content and attribute values are HTML-escaped. Markup in a string is shown as text. The content of `script` and `style` elements cannot be escaped, so content which could end the element early is rejected. This does not make untrusted input safe to run as script or to apply as style.
 
