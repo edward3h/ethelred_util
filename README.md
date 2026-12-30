@@ -46,3 +46,7 @@ Because I can never remember the command.
 ```
 
 Three steps are required (publish locally → zip → release to Maven Central Portal), so a script is provided.
+
+## Documentation
+
+The [Javadoc site](https://edward3h.github.io/ethelred_util/) is deployed when a `v*` tag is pushed. The `Deploy docs to pages` workflow can also be run manually.
