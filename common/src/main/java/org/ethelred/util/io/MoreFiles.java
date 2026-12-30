@@ -18,7 +18,7 @@ public class MoreFiles {
     private static Stream<Path> expandZip(Path path, FileVisitOption... options) {
         if (path.toString().endsWith(".zip")) {
             try {
-                var fs = FileSystems.newFileSystem(path, null);
+                var fs = FileSystems.newFileSystem(path, (ClassLoader) null);
                 return Files.walk(fs.getPath("/"), options);
             } catch (IOException ignore) {
             }
