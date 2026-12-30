@@ -1,8 +1,15 @@
 import org.ethelred.util.task.EdhlFacadeGenerator
+import org.ethelred.util.task.EdhlTagsUpdater
 
 plugins {
     id("java-library-conventions")
     id("publishing-conventions")
+}
+
+// Run manually to refresh the committed tag list
+tasks.register<EdhlTagsUpdater>("updateTags") {
+    source = "https://raw.githubusercontent.com/w3c/webref/curated/ed/elements/html.json"
+    tags = layout.projectDirectory.file("src/main/resources/tags")
 }
 
 val generateFacade by tasks.registering(EdhlFacadeGenerator::class) {
