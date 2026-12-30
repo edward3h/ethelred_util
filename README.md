@@ -23,6 +23,8 @@ Integrate environment variables with your Picocli options via `EnvironmentDefaul
 ### EDHL
 Edward's Dumb HTML Library: generate HTML from Java.
 
+Text content and attribute values are HTML-escaped. Markup in a string is shown as text. The content of `script` and `style` elements cannot be escaped, so content which could end the element early is rejected. This does not make untrusted input safe to run as script or to apply as style.
+
 The tag methods are generated from `edhl/src/main/resources/tags`, which lists the current (not obsolete) HTML elements from [W3C webref](https://github.com/w3c/webref). To refresh the list, run the following and review the diff.
 
 ```
