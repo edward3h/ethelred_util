@@ -12,16 +12,32 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
+/**
+ * An HTML element, with attributes and child elements.
+ * <p>Attribute values are escaped on output. Attributes are written in no particular order.</p>
+ */
 public class Element implements Consumer<Appendable> {
     final String name;
     private final Map<String, String> attributes = new HashMap<>();
     private final List<Element> children;
     private final boolean isVoid;
 
+    /**
+     * Creates an element with no children.
+     *
+     * @param name the tag name
+     * @param isVoid whether this is a void element, which has no closing tag
+     */
     public Element(String name, boolean isVoid) {
         this(name, List.of(), isVoid);
     }
 
+    /**
+     * Creates a non-void element.
+     *
+     * @param name the tag name
+     * @param children the child elements
+     */
     public Element(String name, List<Element> children) {
         this(name, children, false);
     }
@@ -32,11 +48,24 @@ public class Element implements Consumer<Appendable> {
         this.isVoid = isVoid;
     }
 
+    /**
+     * Adds CSS classes, keeping any already set.
+     *
+     * @param names the class names
+     * @return this element
+     */
     public Element classes(String... names) {
         attributes.merge("class", String.join(" ", names), (a, b) -> a + " " + b);
         return this;
     }
 
+    /**
+     * Sets an attribute, replacing any existing value.
+     *
+     * @param name the attribute name, written as given
+     * @param value the attribute value
+     * @return this element
+     */
     public Element attr(String name, String value) {
         attributes.put(name, value);
         return this;
@@ -71,6 +100,11 @@ public class Element implements Consumer<Appendable> {
         return writer.toString();
     }
 
+    /**
+     * Writes this element as HTML, then flushes the writer. The writer is not closed.
+     *
+     * @param writer the destination
+     */
     public void writeTo(Writer writer) {
         accept(writer);
         try {
@@ -80,6 +114,11 @@ public class Element implements Consumer<Appendable> {
         }
     }
 
+    /**
+     * Writes this element as HTML in the default charset, then flushes. The stream is not closed.
+     *
+     * @param outputStream the destination
+     */
     public void writeTo(OutputStream outputStream) {
         writeTo(new OutputStreamWriter(outputStream));
     }

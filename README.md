@@ -20,6 +20,15 @@ Integrate environment variables with your Picocli options via `EnvironmentDefaul
 
 [![javadoc](https://javadoc.io/badge2/org.ethelred.util/picocli/javadoc.svg)](https://javadoc.io/doc/org.ethelred.util/picocli)
 
+### EDHL
+Edward's Dumb HTML Library: generate HTML from Java.
+
+The tag methods are generated from `edhl/src/main/resources/tags`, which lists the current (not obsolete) HTML elements from [W3C webref](https://github.com/w3c/webref). To refresh the list, run the following and review the diff.
+
+```
+./gradlew :edhl:updateTags
+```
+
 ## Publishing
 
 Because I can never remember the command.
