@@ -18,6 +18,12 @@
       "description": "Java 17 is the project baseline. Real builds have short build numbers, so skip entries such as 17.0.20+101 that mise cannot install",
       "matchManagers": ["asdf"],
       "allowedVersions": "/^17\\.\\d+\\.\\d+(\\.\\d+)?\\+\\d{1,2}$/"
+    },
+    {
+      "matchDepNames": ["java-jdk"],
+      "description": "Java 17 is the project baseline for the workflows too",
+      "matchManagers": ["github-actions"],
+      "allowedVersions": "/^17\\b/"
     }
   ]
 }
